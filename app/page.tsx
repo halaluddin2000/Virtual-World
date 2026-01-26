@@ -21,6 +21,9 @@ export default function Home() {
             <HeroSection />
 
             {/* Trust Badges */}
+            <div className="bg-[#CCCCCC] w-full h-[20px]">
+
+            </div>
             <TrustBadges />
 
             {/* Main Content */}

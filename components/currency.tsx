@@ -29,7 +29,7 @@ export default function CurrencyCarousel() {
 
     return (
         <div className="w-full  ">
-            <div className="relative max-w-[1920px]  mx-auto px-4 py-8">
+            <div className="relative max-w-[1920px]  mx-auto px-4 py-2">
                 {/* Previous Button */}
                 <button
                     onClick={handlePrev}
