@@ -99,7 +99,7 @@ export default function Category() {
                                             className={`${category.color}
                         w-[240px]
                         h-[160px]
-                        border-[6px]
+                        border-[2px]
                         border-[#FF6B00]
                         rounded-[50px]
                         flex items-center justify-center

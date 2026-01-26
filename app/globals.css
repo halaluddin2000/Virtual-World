@@ -1,7 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Alatsi&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+
+
 
 :root {
   /* Updated color scheme to match grocery delivery design with mint green */
@@ -123,4 +126,16 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+.font-alatsi {
+    font-family: 'Alatsi';
+
+}
+
+.font-alatsi-price {
+    font-family: 'Alatsi', sans-serif;
+    font-weight: 400;          /* Regular */
+    font-size: 14px;
+    line-height: 12px;
+    letter-spacing: 10%;
 }
