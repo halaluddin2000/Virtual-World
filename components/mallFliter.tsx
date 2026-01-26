@@ -89,6 +89,8 @@ export default function MallFilter() {
   /* ------------------ UI ------------------ */
   return (
     <div className="w-full mt-2 bg-[#3f4044] border-b-2 ">
+
+            <div className="relative max-w-[1920px] mx-auto px-4 py-1">
       {/* Make this container overflow-x-visible so dropdowns are not clipped */}
       <div className="flex items-center justify-between px-2">
         <div className="flex items-center gap-4 px-3 py-2 text-sm overflow-x-visible">
@@ -149,6 +151,7 @@ export default function MallFilter() {
           </h2>
         </div>
       </div>
+            </div>
     </div>
   );
 }

@@ -218,7 +218,8 @@ const FashionCarousel: React.FC = () => {
     };
 
     return (
-        <div className="max-w-7xl mx-auto p-3 md:p-6 bg-gray-50">
+        <div className="w-full">
+            <div className="relative max-w-[1920px] mx-auto px-4 py-1">
             <style>{`
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
@@ -482,6 +483,7 @@ const FashionCarousel: React.FC = () => {
                     </div>
                 </div>
             </div>
+        </div>
         </div>
     );
 };
