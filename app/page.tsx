@@ -17,9 +17,8 @@ export default function Home() {
       {/* Header */}
       <Header />
       {/* <CategoryNavbar /> */}
-      <div className="relative z-[9999]">
-        <MallFilter />
-      </div>
+
+      <MallFilter />
 
       {/* Hero Section */}
       <HeroSection />

@@ -22,11 +22,11 @@ function Dropdown<T>({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="relative">
+    <div className="relative ">
       <button
         type="button"
         onClick={() => setOpen((p) => !p)}
-        className={`flex items-center text-xl font-normal gap-2 px-3 py-2 rounded border  text-white whitespace-nowrap
+        className={`flex items-center text-base font-normal gap-2 px-3 py-2 rounded border  text-white whitespace-nowrap
         `}
       >
         {label}
@@ -34,7 +34,7 @@ function Dropdown<T>({
       </button>
 
       {open && (
-        <div className="absolute text-xl font-normal left-0 top-full mt-1 bg-white text-black rounded shadow-lg min-w-[220px] z-50">
+        <div className="absolute text-lg font-normal left-0 top-full mt-1 bg-white text-black rounded shadow-lg min-w-[220px] z-50">
           {items.map((item, i) => (
             <div
               key={i}
@@ -42,7 +42,7 @@ function Dropdown<T>({
                 onSelect(item);
                 setOpen(false);
               }}
-              className="px-3 py-3 hover:bg-gray-100 cursor-pointer text-xl font-normal"
+              className="px-3 py-3 hover:bg-gray-100 cursor-pointer text-base font-normal"
             >
               {renderItem(item)}
             </div>
@@ -88,13 +88,13 @@ export default function MallFilter() {
 
   /* ------------------ UI ------------------ */
   return (
-    <div className="w-full mt-2 bg-[#3f4044] border-b-2 ">
+    <div className="w-full justify-center mt-2 bg-[#3f4044] ">
       {/* Make this container overflow-x-visible so dropdowns are not clipped */}
-      <div className="flex items-center justify-between px-2">
+      <div className="flex mx-auto max-w-[97%] gap-32 items-center justify-between">
         <div className="flex items-center gap-4 px-3 py-2 text-sm overflow-x-visible">
           {/* ALL */}
-          <div className="flex items-center gap-2 px-3 text-xl font-normal py-2 border text-white rounded">
-            ☰ All
+          <div className="flex items-center  gap-2 p-2 text-lg font-normal border text-white rounded">
+            ☰ <h2>All</h2>
           </div>
 
           {/* COUNTRY */}
@@ -137,14 +137,14 @@ export default function MallFilter() {
             onSelect={(s) => setSelectedSubcategory(s.id)}
             renderItem={(s) => `${s.name} (${s.itemCount})`}
           />
-          <div className="flex items-center gap-2 px-3 py-2 text-xl font-normal border text-white rounded">
+          <div className="flex items-center gap-2 px-3 py-2 text-base font-normal border text-white rounded">
             All
             <ChevronDown width={20} height={20} color="#ffff" />
           </div>
         </div>
-        <div className="flex gap-3 text-white text-xl font-normal">
-          <h2 className="border px-2 py-1 ">New customer? Start here</h2>
-          <h2 className="border flex items-center gap-1 px-2  py-1">
+        <div className="flex gap-2 text-white text-base  font-normal">
+          <h2 className="border p-1 ">New customer? Start here</h2>
+          <h2 className="border flex items-center gap-1 p-1">
             Become A Seller <ChevronDown width={20} height={20} color="#ffff" />
           </h2>
         </div>
