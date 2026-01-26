@@ -17,51 +17,53 @@ const categories: Category[] = [
   { name: "Beverages", slug: "beverages" },
 ];
 
-export default function SearchWithCategory() {
-  const [open, setOpen] = useState<boolean>(false);
+export default function ALLCategoryDropdownNavbar() {
+  const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Category>(categories[0]);
 
   return (
-    <div className="relative max-w-xl rounded-r-lg">
-      {/* Search Container */}
-      <div className="flex items-end  h-12 border overflow-hidden bg-white">
-        {/* Category Dropdown */}
-        <div className="relative border">
+    <div className="relative max-w-xl">
+      {/* Search bar */}
+      <div className="flex h-12 rounded-lg overflow-hidden bg-white border-l">
+        {/* Category button */}
+        <div className="relative">
           <Button
             type="button"
             onClick={() => setOpen(!open)}
-            className="flex items-center gap-2 h-12 bg-white px-2 text-lg text-black
-             hover:bg-white hover:text-black focus-visible:ring-0"
+            className="
+              h-12 bg-white text-black px-3
+              hover:bg-white hover:text-black
+              focus-visible:ring-0
+            "
           >
-            <span className="whitespace-nowrap">{selected.name}</span>
+            {selected.name}
             <ChevronDown size={14} />
           </Button>
-
-          {open && (
-            <div className="absolute left-0 top-full mt-1 w-48 bg-white border rounded shadow-lg z-50">
-              {categories.map((cat) => (
-                <button
-                  key={cat.slug}
-                  onClick={() => {
-                    setSelected(cat);
-                    setOpen(false);
-                  }}
-                  className="block w-full text-left px-3 py-2 text-sm"
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
-        <Button
-          className="h-12  w-20 bg-[#FFA800] text-black
-             border-l-2 border-black
-             rounded-r-lg rounded-l-none"
-        >
-          <Search size={22} />
-        </Button>
+
+        {/* Search icon */}
+        <div className="h-12 w-16 border-l-2 border-black bg-[#FFA800] flex items-center justify-center">
+          <Search size={24} />
+        </div>
       </div>
+
+      {/* Dropdown */}
+      {open && (
+        <div className="absolute left-0 top-full mt-1 w-56 bg-white border rounded shadow-lg z-50">
+          {categories.map((cat) => (
+            <button
+              key={cat.slug}
+              onClick={() => {
+                setSelected(cat);
+                setOpen(false);
+              }}
+              className="block w-full text-left px-3 py-2 text-sm hover:bg-gray-100"
+            >
+              {cat.name}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

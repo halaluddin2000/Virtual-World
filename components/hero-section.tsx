@@ -1,9 +1,9 @@
-"use client"
-import { Button } from "@/components/ui/button"
+"use client";
+import { Button } from "@/components/ui/button";
 
 export default function HeroSection() {
   return (
-    <section className="bg-secondary relative overflow-hidden">
+    <section className="bg-secondary relative ">
       <div className="max-w-7xl mx-auto px-4 py-16 md:py-24">
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
           <div className="space-y-6">
@@ -27,5 +27,5 @@ export default function HeroSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -27,7 +27,7 @@ export default function Header() {
         <div className="flex items-center gap-8">
           <div className="flex gap-2 items-center border p-1 m-2 text-2xl font-bold text-white">
             <MapPin color="#ffff" />
-            <p className="text-xl font-normal">
+            <p className="text-lg py-1 font-normal">
               <span className="text-base text-gray-400">
                 {" "}
                 Delivering to Dubai
@@ -44,13 +44,13 @@ export default function Header() {
           </div>
         </div>
 
-        <div className="hidden md:flex flex-1 max-w-xl h-12 mx-8">
-          <div className="flex items-center w-full bg-white rounded-full pl-3 gap-2">
+        <div className="hidden md:flex flex-1 max-w-2xl h-12 mx-8">
+          <div className="flex items-center w-full bg-white rounded-xl rounded-l-xl gap-2">
             {/* Search Input */}
             <input
               type="text"
               placeholder="Search products, brands or stores"
-              className="bg-transparent border-0 px-2 py-2 flex-1 outline-none text-sm"
+              className="bg-transparent border-0 px-4 py-2 flex-1 text-sm"
             />
 
             {/* Category Dropdown */}
