@@ -63,8 +63,8 @@ export default function CategoryCarousel() {
     }
 
     return (
-        <div className="w-full max-w-7xl mx-auto px-4 py-8">
-            <div className="relative">
+        <div className="w-full">
+            <div className="relative max-w-[1920px] mx-auto px-4 py-1">
                 {/* Previous Button */}
                 <button
                     onClick={handlePrev}

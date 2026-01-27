@@ -224,7 +224,7 @@ export default function Shop() {
         <div className="w-full">
             <div className="relative max-w-[1920px] mx-auto px-4 py-1">
 
-                
+
                 {/* Left Arrow - Only render on client side */}
                 {isClient && showLeftArrow && (
                     <button
