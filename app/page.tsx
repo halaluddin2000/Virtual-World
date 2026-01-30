@@ -1,23 +1,31 @@
 "use client";
 
-import Category from "@/components/category";
-import CategoryNav from "@/components/category-nav";
-import CurrencyCarousel from "@/components/currency";
-import FashionArrivalsSlider from "@/components/fashion-arrivals-slider";
+import ApparelSection from "@/components/ApparelSection";
+import CategoryCarousel from "@/components/component/CategoryCarousel";
+import CurrencyCarousel from "@/components/component/CurrencyCarousel";
+import MallFilter from "@/components/component/MallFilter";
+import Shop from "@/components/component/Shop";
+import { useMallFilter } from "@/components/context/MallFilterContext";
+
 import Footer from "@/components/footer";
 import Header from "@/components/header";
 import HeroSection from "@/components/hero-section";
-import MallFilter from "@/components/mallFliter";
-import Shop from "@/components/shop";
+import ProductGrid from "@/components/ProductGrid";
+
 import TrustBadges from "@/components/trust-badges";
 
-export default function Home() {
+export default function Home({ subcategories, products }) {
+  const { selectedCountry, selectedCity, selectedMall, selectedCategory } =
+    useMallFilter();
+  const allCategories =
+    selectedCity?.malls.flatMap((mall) => mall.categories) ?? [];
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100">
       {/* Header */}
       <Header />
       {/* <CategoryNavbar /> */}
 
+      {/* <MallFilter /> */}
       <MallFilter />
 
       {/* Hero Section */}
@@ -27,24 +35,15 @@ export default function Home() {
       <TrustBadges />
 
       {/* Main Content */}
+      <Shop />
 
       {/* Shop / Category Cards */}
-      <div className="bg-[#CCCCCC] w-full h-[20px]"></div>
-      <Shop />
-      <div className="bg-[#CCCCCC] w-full h-[20px]"></div>
-      <Category />
-      <div className="bg-[#CCCCCC] w-full h-[20px]"></div>
+      {/* <CurrencyCarousel /> */}
+      <CategoryCarousel />
 
-      {/* Navigation for Categories */}
-      <CategoryNav />
-      <div className="bg-[#CCCCCC] w-full h-[20px]"></div>
+      <ApparelSection />
       <CurrencyCarousel />
-      <div className="bg-[#CCCCCC] w-full h-[20px]"></div>
-
-      {/* Fashion Arrivals Slider */}
-      <FashionArrivalsSlider />
-
-      <div className="bg-[#CCCCCC] w-full h-[20px]"></div>
+      <ProductGrid />
 
       {/* Footer */}
       <Footer />

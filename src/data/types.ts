@@ -1,9 +1,25 @@
-// types.ts - Define all your TypeScript interfaces
+// types.ts - Complete type definitions
+
+export type Product = {
+  id: string;
+  title: string;
+  image: string;
+  price: number;
+  currency: string;
+  rating: number;
+  reviews?: number;
+  location?: string;
+  isNewArrival?: boolean;
+  discount?: number;
+  colors?: string[];
+  sizes?: string[];
+  brand?: string;
+};
 
 export interface Subcategory {
   id: string;
   name: string;
-  itemCount: number;
+  products: Product[];
 }
 
 export interface Category {
@@ -15,7 +31,11 @@ export interface Category {
 export interface Mall {
   id: string;
   name: string;
+  location: string;
   categories: Category[];
+  image?: string;
+  rating?: number;
+  description?: string;
 }
 
 export interface City {
@@ -28,47 +48,25 @@ export interface Country {
   id: string;
   name: string;
   cities: City[];
+  flag?: string;
+  currency?: string;
 }
 
 export interface MallData {
   countries: Country[];
 }
 
-// Helper type for getting total items in a mall
-export type MallWithItemCount = Mall & {
-  totalItems: number;
-};
-
-// Filter state interface
-export interface FilterState {
-  selectedCountry: Country | null;
-  selectedCity: City | null;
-  selectedMall: Mall | null;
-  selectedCategory: Category | null;
-  selectedSubcategory: string | null;
+export interface PriceRange {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+  currency: string;
 }
 
-// Props interfaces for components
-export interface CountryDropdownProps {
-  countries: Country[];
-  selectedCountry: Country | null;
-  onSelect: (country: Country) => void;
-}
-
-export interface CityDropdownProps {
-  cities: City[];
-  selectedCity: City | null;
-  onSelect: (city: City) => void;
-}
-
-export interface MallDropdownProps {
-  malls: Mall[];
-  selectedMall: Mall | null;
-  onSelect: (mall: Mall) => void;
-}
-
-export interface GenderFilterProps {
-  subcategories: Subcategory[];
-  selectedSubcategory: string | null;
-  onSelect: (subcategoryId: string) => void;
+export interface ShopCategory {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
 }

@@ -1,27 +1,29 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Heart, Star } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import { Button } from "@/components/ui/button";
+import { Heart, Star } from "lucide-react";
+import { useState } from "react";
 
 interface Product {
-  id: number
-  name: string
-  price: number
-  originalPrice: number
-  image: string
-  colors: string[]
-  rating: number
-  reviews: number
+  id: number;
+  name: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  colors?: string[];
+  rating?: number;
+  reviews?: number;
 }
 
 interface ProductCardProps {
-  product: Product
+  product: Product;
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const [liked, setLiked] = useState(false)
-  const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+  const [liked, setLiked] = useState(false);
+  const discount = Math.round(
+    ((product.originalPrice - product.price) / product.originalPrice) * 100,
+  );
 
   return (
     <div className="group">
@@ -42,7 +44,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           onClick={() => setLiked(!liked)}
           className="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center transition"
         >
-          <Heart className={`w-4 h-4 ${liked ? "fill-destructive text-destructive" : "text-foreground"}`} />
+          <Heart
+            className={`w-4 h-4 ${liked ? "fill-destructive text-destructive" : "text-foreground"}`}
+          />
         </button>
       </div>
 
@@ -53,9 +57,13 @@ export default function ProductCard({ product }: ProductCardProps) {
           </h3>
 
           <div className="flex items-center gap-2 mt-1">
-            <span className="text-lg font-bold text-primary">AED {product.price}</span>
+            <span className="text-lg font-bold text-primary">
+              AED {product.price}
+            </span>
             {product.originalPrice > product.price && (
-              <span className="text-sm text-foreground/50 line-through">AED {product.originalPrice}</span>
+              <span className="text-sm text-foreground/50 line-through">
+                AED {product.originalPrice}
+              </span>
             )}
           </div>
         </div>
@@ -69,7 +77,9 @@ export default function ProductCard({ product }: ProductCardProps) {
               />
             ))}
           </div>
-          <span className="text-xs text-foreground/60">({product.reviews})</span>
+          <span className="text-xs text-foreground/60">
+            ({product.reviews})
+          </span>
         </div>
 
         <div className="flex gap-1">
@@ -88,5 +98,5 @@ export default function ProductCard({ product }: ProductCardProps) {
         </Button>
       </div>
     </div>
-  )
+  );
 }
